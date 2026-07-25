@@ -1,5 +1,7 @@
 package ir.maktabsharif.warehouse.model;
 
+import java.util.Objects;
+
 public class Supplier extends BaseModel<Long> {
     private String companyName;
     private String phone;
@@ -29,6 +31,18 @@ public class Supplier extends BaseModel<Long> {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Supplier supplier = (Supplier) object;
+        return Objects.equals(companyName, supplier.companyName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(companyName);
     }
 
     @Override
