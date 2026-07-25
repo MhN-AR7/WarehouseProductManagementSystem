@@ -236,6 +236,12 @@ public class MainApp {
                         System.out.println(e.getMessage());
                     }
                     break;
+                case 0:
+                    input.close();
+                    System.out.println("Exiting...");
+                    return;
+                default:
+                    System.out.println("Invalid Choice!\nTry Again.");
             }
         }
     }
