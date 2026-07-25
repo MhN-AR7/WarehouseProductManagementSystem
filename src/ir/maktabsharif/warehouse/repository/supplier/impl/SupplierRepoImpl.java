@@ -26,7 +26,7 @@ public class SupplierRepoImpl extends GenericRepoImpl<Supplier, Long> implements
     }
 
     @Override
-    public void fillPreparedStatement(PreparedStatement ps, Supplier supplier) throws DatabaseRepoException {
+    public void fillPreparedStatement(PreparedStatement ps, Supplier supplier) {
         try {
             ps.setString(1, supplier.getCompanyName());
             ps.setString(2, supplier.getPhone());
@@ -42,7 +42,7 @@ public class SupplierRepoImpl extends GenericRepoImpl<Supplier, Long> implements
     }
 
     @Override
-    public void fillPreparedStatementForUpdate(PreparedStatement ps, Supplier supplier) throws DatabaseRepoException {
+    public void fillPreparedStatementForUpdate(PreparedStatement ps, Supplier supplier) {
         try {
             ps.setString(1, supplier.getCompanyName());
             ps.setString(2, supplier.getPhone());
@@ -54,7 +54,7 @@ public class SupplierRepoImpl extends GenericRepoImpl<Supplier, Long> implements
     }
 
     @Override
-    public Supplier mapResultSetToEntity(ResultSet rs) throws DatabaseRepoException {
+    public Supplier mapResultSetToEntity(ResultSet rs) {
         try {
             return new Supplier(
                     rs.getLong(1),

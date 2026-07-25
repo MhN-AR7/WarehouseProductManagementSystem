@@ -7,5 +7,5 @@ import ir.maktabsharif.warehouse.repository.GenericRepo;
 import java.util.List;
 
 public interface ProductRepo extends GenericRepo<Product, Long> {
-    List<Product> findProductsQuantityBelow(Integer belowNum) throws DatabaseRepoException;
+    List<Product> findProductsQuantityBelow(Integer belowNum);
 }

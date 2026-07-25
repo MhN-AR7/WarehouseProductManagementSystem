@@ -15,7 +15,7 @@ import java.util.Optional;
 
 public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements GenericRepo<TYPE, ID> {
     @Override
-    public ID insert(TYPE t) throws DatabaseRepoException {
+    public ID insert(TYPE t) {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "INSERT INTO " + this.getTableName() + this.getColumnsName() + " VALUES " + this.getColumnCountQuestionMark(),
@@ -34,7 +34,7 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     }
 
     @Override
-    public Optional<TYPE> findById(ID id) throws DatabaseRepoException {
+    public Optional<TYPE> findById(ID id) {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "SELECT * FROM " + this.getTableName() + " WHERE id = ?"
@@ -53,7 +53,7 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     }
 
     @Override
-    public List<TYPE> findAll() throws DatabaseRepoException {
+    public List<TYPE> findAll() {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "SELECT * FROM " + this.getTableName()
@@ -75,7 +75,7 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     }
 
     @Override
-    public boolean update(TYPE t) throws DatabaseRepoException {
+    public boolean update(TYPE t) {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "UPDATE " + this.getTableName() + " SET " + this.getColumnNamesForUpdate() + " WHERE id = ?"
@@ -92,7 +92,7 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     }
 
     @Override
-    public boolean delete(ID id) throws DatabaseRepoException {
+    public boolean delete(ID id) {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "DELETE FROM " + this.getTableName() + " WHERE id = ?"
@@ -111,8 +111,8 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     public abstract String getTableName();
     public abstract String getColumnsName();
     public abstract String getColumnCountQuestionMark();
-    public abstract void fillPreparedStatement(PreparedStatement ps, TYPE t) throws DatabaseRepoException;
+    public abstract void fillPreparedStatement(PreparedStatement ps, TYPE t);
     public abstract String getColumnNamesForUpdate();
-    public abstract void fillPreparedStatementForUpdate(PreparedStatement ps, TYPE t) throws DatabaseRepoException;
-    public abstract TYPE mapResultSetToEntity(ResultSet rs) throws DatabaseRepoException;
+    public abstract void fillPreparedStatementForUpdate(PreparedStatement ps, TYPE t);
+    public abstract TYPE mapResultSetToEntity(ResultSet rs);
 }

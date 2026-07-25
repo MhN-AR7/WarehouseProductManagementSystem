@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface GenericRepo<TYPE extends BaseModel<ID>, ID> {
-    ID insert(TYPE t) throws DatabaseRepoException;
-    Optional<TYPE> findById(ID id) throws DatabaseRepoException;
-    List<TYPE> findAll() throws DatabaseRepoException;
-    boolean update(TYPE t) throws DatabaseRepoException;
-    boolean delete(ID id) throws DatabaseRepoException;
+    ID insert(TYPE t);
+    Optional<TYPE> findById(ID id);
+    List<TYPE> findAll();
+    boolean update(TYPE t);
+    boolean delete(ID id);
 }

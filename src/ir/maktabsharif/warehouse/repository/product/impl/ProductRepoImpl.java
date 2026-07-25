@@ -29,7 +29,7 @@ public class ProductRepoImpl extends GenericRepoImpl<Product, Long> implements P
     }
 
     @Override
-    public void fillPreparedStatement(PreparedStatement ps, Product product) throws DatabaseRepoException {
+    public void fillPreparedStatement(PreparedStatement ps, Product product) {
         try {
             ps.setString(1, product.getName());
             ps.setBigDecimal(2, product.getPrice());
@@ -46,7 +46,7 @@ public class ProductRepoImpl extends GenericRepoImpl<Product, Long> implements P
     }
 
     @Override
-    public void fillPreparedStatementForUpdate(PreparedStatement ps, Product product) throws DatabaseRepoException {
+    public void fillPreparedStatementForUpdate(PreparedStatement ps, Product product) {
         try {
             ps.setString(1, product.getName());
             ps.setBigDecimal(2, product.getPrice());
@@ -59,7 +59,7 @@ public class ProductRepoImpl extends GenericRepoImpl<Product, Long> implements P
     }
 
     @Override
-    public Product mapResultSetToEntity(ResultSet rs) throws DatabaseRepoException {
+    public Product mapResultSetToEntity(ResultSet rs) {
         try {
             return new Product(
                     rs.getLong(1),
@@ -74,7 +74,7 @@ public class ProductRepoImpl extends GenericRepoImpl<Product, Long> implements P
     }
 
     @Override
-    public List<Product> findProductsQuantityBelow(Integer belowNum) throws DatabaseRepoException {
+    public List<Product> findProductsQuantityBelow(Integer belowNum) {
         try (
                 PreparedStatement ps = DatabaseConfig.getConnection().prepareStatement(
                         "SELECT * FROM products WHERE quantity < ?"
