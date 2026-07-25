@@ -9,6 +9,8 @@ import ir.maktabsharif.warehouse.service.product.ProductService;
 import ir.maktabsharif.warehouse.service.product.impl.ProductServiceImpl;
 import ir.maktabsharif.warehouse.service.supplier.SupplierService;
 import ir.maktabsharif.warehouse.service.supplier.impl.SupplierServiceImpl;
+import ir.maktabsharif.warehouse.thread.EmployeeOne;
+import ir.maktabsharif.warehouse.thread.EmployeeTwo;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -214,6 +216,24 @@ public class MainApp {
                     }
                     catch (ProductNotFoundException e) {
                         System.err.println(e.getMessage());
+                    }
+                    break;
+                case 13:
+                    Thread employeeOne = new Thread(new EmployeeOne());
+                    Thread employeeTwo = new Thread(new EmployeeTwo());
+
+                    try {
+                        System.out.println("\n---- Thread Simulator ----\n");
+                        employeeOne.start();
+                        employeeTwo.start();
+
+                        employeeOne.join();
+                        employeeTwo.join();
+
+                        System.out.println("\nAll Products Have Been Registered!");
+                    }
+                    catch (RuntimeException | InterruptedException e) {
+                        System.out.println(e.getMessage());
                     }
                     break;
             }
