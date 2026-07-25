@@ -89,13 +89,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Long getNumberOfProducts() {
-        return productRepo.findAll().stream()
+        return getAll().stream()
                 .count();
     }
 
     @Override
     public BigDecimal getAverageProductPrice() {
-        List<Product> products = productRepo.findAll();
+        List<Product> products = getAll();
 
         double average =  products.stream()
                 .map(Product::getPrice)
@@ -108,7 +108,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> getMostExpensiveProducts() {
-        List<Product> products = productRepo.findAll();
+        List<Product> products = getAll();
 
         BigDecimal maxPrice = products.stream()
                 .map(Product::getPrice)
