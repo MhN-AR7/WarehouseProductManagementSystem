@@ -81,6 +81,37 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public Long getNumberOfProducts() {
+        return productRepo.findAll().stream()
+                .count();
+    }
+
+    @Override
+    public Double getAverageProductPrice() {
+        List<Product> products = productRepo.findAll();
+
+        return products.stream()
+                .map(Product::getPrice)
+                .mapToDouble(BigDecimal::doubleValue)
+                .average()
+                .orElse(0);
+    }
+
+    @Override
+    public List<Product> getMostExpensiveProducts() {
+        List<Product> products = productRepo.findAll();
+
+        BigDecimal maxPrice = products.stream()
+                .map(Product::getPrice)
+                .max(BigDecimal::compareTo)
+                .orElseThrow(() -> new ProductNotFoundException("Most Expensive Products Couldn't Find!"));
+
+        return products.stream()
+                .filter(p -> p.getPrice().compareTo(maxPrice) == 0)
+                .toList();
+    }
+
+    @Override
     public void validateData(Product product) {
         Rule.check(
                 product.getName() == null || product.getName().isBlank(),
