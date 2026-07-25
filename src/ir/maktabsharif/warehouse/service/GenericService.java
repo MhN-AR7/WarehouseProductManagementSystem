@@ -9,5 +9,6 @@ public interface GenericService<TYPE extends BaseModel<ID>, ID> {
     TYPE getById(ID id);
     List<TYPE> getAll();
     TYPE change(TYPE t);
-    void delete(ID id);
+    ID delete(ID id);
+    void validateData(TYPE t);
 }
