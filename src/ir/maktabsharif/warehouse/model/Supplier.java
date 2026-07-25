@@ -37,12 +37,12 @@ public class Supplier extends BaseModel<Long> {
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
         Supplier supplier = (Supplier) object;
-        return Objects.equals(companyName, supplier.companyName);
+        return Objects.equals(phone, supplier.phone);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(companyName);
+        return Objects.hashCode(phone);
     }
 
     @Override
