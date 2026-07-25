@@ -111,8 +111,8 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
     public abstract String getTableName();
     public abstract String getColumnsName();
     public abstract String getColumnCountQuestionMark();
-    public abstract void fillPreparedStatement(PreparedStatement ps, TYPE t);
+    public abstract void fillPreparedStatement(PreparedStatement ps, TYPE t) throws DatabaseRepoException;
     public abstract String getColumnNamesForUpdate();
-    public abstract void fillPreparedStatementForUpdate(PreparedStatement ps, TYPE t);
-    public abstract TYPE mapResultSetToEntity(ResultSet rs);
+    public abstract void fillPreparedStatementForUpdate(PreparedStatement ps, TYPE t) throws DatabaseRepoException;
+    public abstract TYPE mapResultSetToEntity(ResultSet rs) throws DatabaseRepoException;
 }
