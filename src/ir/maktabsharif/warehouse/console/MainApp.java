@@ -11,6 +11,7 @@ import ir.maktabsharif.warehouse.service.supplier.SupplierService;
 import ir.maktabsharif.warehouse.service.supplier.impl.SupplierServiceImpl;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Scanner;
 
 public class MainApp {
@@ -26,15 +27,16 @@ public class MainApp {
                     1. Add Product
                     2. Find Product By ID
                     3. Show All Products
-                    4. Update Product
-                    5. Delete Product
-                    6. Add Supplier
-                    7. Find Supplier By ID
-                    8. Show All Suppliers
-                    9. Update Supplier
-                    10. Delete Supplier
-                    11. Reports
-                    12. Thread Simulation
+                    4. Show Products With Quantity Below a Number
+                    5. Update Product
+                    6. Delete Product
+                    7. Add Supplier
+                    8. Find Supplier By ID
+                    9. Show All Suppliers
+                    10. Update Supplier
+                    11. Delete Supplier
+                    12. Reports
+                    13. Thread Simulation
                     0. Exit
                     """);
 
@@ -84,6 +86,18 @@ public class MainApp {
                     break;
                 case 4:
                     try {
+                        System.out.println("\n---- Showing Products With Quantity Below a Number ----\n");
+                        System.out.println("Enter a Quantity Number: ");
+                        Integer belowNum = input.nextInt();
+                        input.nextLine();
+                        List<Product> products = productService.getProductsQuantityBelow(belowNum);
+                        products.forEach(System.out::println);
+                    }
+                    catch (InvalidDataException | ProductNotFoundException e) {
+                        System.err.println(e.getMessage());
+                    }
+                case 5:
+                    try {
                         System.out.println("\n---- Updating Product ----\n");
                         System.out.println("Enter Product's ID: ");
                         Long id = input.nextLong();
@@ -105,7 +119,7 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
-                case 5:
+                case 6:
                     try {
                         System.out.println("\n---- Deleting Product ----\n");
                         System.out.println("Enter Product's ID: ");
@@ -120,7 +134,7 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
-                case 6:
+                case 7:
                     try {
                         System.out.println("\n---- Adding Supplier ----\n");
                         System.out.println("Enter Supplier's Company Name: ");
@@ -135,7 +149,7 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
-                case 7:
+                case 8:
                     try {
                         System.out.println("\n---- Finding Supplier By ID ----\n");
                         System.out.println("Enter Supplier's ID: ");
@@ -147,7 +161,7 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
-                case 8:
+                case 9:
                     try {
                         System.out.println("\n---- All Suppliers ----\n");
                         supplierService.getAll().forEach(System.out::println);
@@ -156,7 +170,7 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
-                case 9:
+                case 10:
                     try {
                         System.out.println("\n---- Updating Supplier ----\n");
                         System.out.println("Enter Supplier's ID: ");
