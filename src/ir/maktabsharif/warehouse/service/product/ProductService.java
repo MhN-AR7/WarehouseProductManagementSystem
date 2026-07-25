@@ -9,6 +9,6 @@ import java.util.List;
 public interface ProductService extends GenericService<Product, Long> {
     List<Product> getProductsQuantityBelow(Integer belowNum);
     Long getNumberOfProducts();
-    Double getAverageProductPrice();
+    BigDecimal getAverageProductPrice();
     List<Product> getMostExpensiveProducts();
 }

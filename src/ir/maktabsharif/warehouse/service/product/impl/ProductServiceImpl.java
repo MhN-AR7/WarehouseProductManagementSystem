@@ -9,6 +9,7 @@ import ir.maktabsharif.warehouse.service.product.ProductService;
 import ir.maktabsharif.warehouse.util.Rule;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 public class ProductServiceImpl implements ProductService {
@@ -93,14 +94,16 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Double getAverageProductPrice() {
+    public BigDecimal getAverageProductPrice() {
         List<Product> products = productRepo.findAll();
 
-        return products.stream()
+        double average =  products.stream()
                 .map(Product::getPrice)
                 .mapToDouble(BigDecimal::doubleValue)
                 .average()
                 .orElse(0);
+
+        return BigDecimal.valueOf(average).setScale(2, RoundingMode.HALF_UP);
     }
 
     @Override

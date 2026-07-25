@@ -204,6 +204,18 @@ public class MainApp {
                         System.err.println(e.getMessage());
                     }
                     break;
+                case 12:
+                    try {
+                        System.out.println("\n--- Product Reports ----\n");
+                        System.out.println("\nNumber of Products: " + productService.getNumberOfProducts());
+                        System.out.println("\nAverage Product Price: " + productService.getAverageProductPrice());
+                        System.out.println("\nMost Expensive Products: ");
+                        productService.getMostExpensiveProducts().forEach(System.out::println);
+                    }
+                    catch (ProductNotFoundException e) {
+                        System.err.println(e.getMessage());
+                    }
+                    break;
             }
         }
     }
