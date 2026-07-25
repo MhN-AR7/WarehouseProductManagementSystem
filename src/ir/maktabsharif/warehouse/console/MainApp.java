@@ -96,6 +96,7 @@ public class MainApp {
                     catch (InvalidDataException | ProductNotFoundException e) {
                         System.err.println(e.getMessage());
                     }
+                    break;
                 case 5:
                     try {
                         System.out.println("\n---- Updating Product ----\n");
@@ -183,6 +184,21 @@ public class MainApp {
 
                         Supplier newSupplier = supplierService.change(new Supplier(id, companyName, phone));
                         System.out.println("\nSupplier Updated Successfully!\n" + newSupplier);
+                    }
+                    catch (InvalidDataException | SupplierNotFoundException e) {
+                        System.err.println(e.getMessage());
+                    }
+                    break;
+                case 11:
+                    try {
+                        System.out.println("\n---- Deleting Supplier ----\n");
+                        System.out.println("Enter Supplier's ID: ");
+                        Long id = input.nextLong();
+                        input.nextLine();
+
+                        id = supplierService.delete(id);
+
+                        System.out.println("\nSupplier Deleted Successfully With ID: " + id);
                     }
                     catch (InvalidDataException | SupplierNotFoundException e) {
                         System.err.println(e.getMessage());
