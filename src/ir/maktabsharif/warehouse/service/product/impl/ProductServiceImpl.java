@@ -74,6 +74,12 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> getProductsQuantityBelow(Integer belowNum) {
+        Rule.check(
+                belowNum <= 0,
+                InvalidDataException::new,
+                "Quantity Number Must be Positive!"
+        );
+
         List<Product> products = productRepo.findProductsQuantityBelow(belowNum);
 
         if (products.isEmpty()) throw new ProductNotFoundException("List of Products with Quantity Below " + belowNum + " is Empty!");
