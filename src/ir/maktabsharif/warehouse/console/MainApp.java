@@ -225,9 +225,9 @@ public class MainApp {
                     try {
                         System.out.println("\n---- Thread Simulator ----\n");
                         employeeOne.start();
-                        employeeTwo.start();
-
                         employeeOne.join();
+
+                        employeeTwo.start();
                         employeeTwo.join();
 
                         System.out.println("\nAll Products Have Been Registered!");

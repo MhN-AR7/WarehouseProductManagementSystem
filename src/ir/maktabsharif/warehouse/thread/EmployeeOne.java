@@ -18,7 +18,7 @@ public class EmployeeOne implements Runnable{
             System.out.println("Employee 1 is Registering Product...");
             Thread.sleep(2000);
             double randomValue = 5 + 99999995 * random.nextDouble();
-            productService.register(new Product("Thread1 Added", BigDecimal.valueOf(randomValue).setScale(2, RoundingMode.HALF_UP), random.nextInt()+1));
+            productService.register(new Product("Thread1 Added", BigDecimal.valueOf(randomValue).setScale(2, RoundingMode.HALF_UP), random.nextInt(Integer.MAX_VALUE)));
             System.out.println("Employee 1 Finished!");
         }
         catch (InterruptedException e) {

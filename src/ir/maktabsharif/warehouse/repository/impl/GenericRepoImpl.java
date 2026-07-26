@@ -25,6 +25,7 @@ public abstract class GenericRepoImpl<TYPE extends BaseModel<ID>, ID> implements
             fillPreparedStatement(ps, t);
             ps.executeUpdate();
             try (ResultSet rs = ps.getGeneratedKeys()) {
+                rs.next();
                 return (ID) rs.getObject("id");
             }
         }

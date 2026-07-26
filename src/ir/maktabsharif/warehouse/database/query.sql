@@ -1,14 +1,14 @@
 CREATE DATABASE hw18;
 
 CREATE TABLE products (
-                          id BIGSERIAL,
+                          id BIGSERIAL PRIMARY KEY ,
                           name VARCHAR,
                           price DECIMAL,
                           quantity INTEGER
 );
 
 CREATE TABLE suppliers (
-                           id BIGSERIAL,
+                           id BIGSERIAL PRIMARY KEY ,
                            company_name VARCHAR,
                            phone VARCHAR
 );
